@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabShelf - 标签页与书签管理工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-container">
+    <header class="header">
+      <div class="header-left">
+        <div class="greeting" id="greeting">早上好</div>
+        <div class="date" id="date">2024年1月1日 星期一</div>
+      </div>
+      <div class="header-center">
+        <h1 class="logo">TabShelf</h1>
+      </div>
+      <div class="header-right">
+        <div class="user-info" id="userInfo"></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="view-tabs">
+        <button class="tab-btn active" data-view="tabs">标签页</button>
+        <button class="tab-btn" data-view="bookmarks">书签</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="action-btn" id="duplicateBtn">清理重复</button>
+      </div>
+    </div>
+
+    <div class="search-container">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索当前标签页">
+        <button class="clear-btn" id="clearBtn" style="display: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <main class="main-content" id="mainContent">
+      <div class="cards-grid" id="cardsGrid">
+        <div class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 128 128" fill="none">
+            <rect x="24" y="32" width="80" height="72" rx="4" stroke="#9a918a" stroke-width="2"/>
+            <line x1="24" y1="48" x2="104" y2="48" stroke="#9a918a" stroke-width="2"/>
+            <line x1="24" y1="64" x2="92" y2="64" stroke="#9a918a" stroke-width="2"/>
+            <line x1="24" y1="80" x2="88" y2="80" stroke="#9a918a" stroke-width="2"/>
+            <rect x="88" y="28" width="16" height="8" rx="2" fill="#c8713a"/>
+          </svg>
+          <h3>暂无结果</h3>
+          <p>请尝试调整搜索关键词或切换视图。</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="duplicate-panel" id="duplicatePanel">
+      <div class="panel-header">
+        <h3 class="panel-title" id="panelTitle">重复项</h3>
+        <button class="panel-close" id="panelClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="panel-content" id="panelContent">
+        <div class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 128 128" fill="none">
+            <path d="M64 24c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z" stroke="#5a7a62" stroke-width="2"/>
+            <path d="m48 64 12 12 24-24" stroke="#5a7a62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>暂无重复项</h3>
+          <p>当前视图没有发现重复内容。</p>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <button class="panel-action-btn secondary" id="collapsePanel">收起</button>
+        <button class="panel-action-btn primary" id="cleanAllBtn">全部清理</button>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="tooltip" id="tooltip"></div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">编辑</h3>
+        <button class="modal-close" id="modalClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <div class="form-group">
+          <label>标题</label>
+          <input type="text" id="editTitle" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>链接地址</label>
+          <input type="text" id="editUrl" class="form-input">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" id="modalCancel">取消</button>
+        <button class="modal-btn primary" id="modalConfirm">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
